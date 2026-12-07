@@ -334,6 +334,73 @@
       margin-top: 4px;
     }
 
+    .auth-dialog {
+      width: min(480px, calc(100% - 32px));
+      margin: auto;
+      border: none;
+      border-radius: 12px;
+      padding: 24px;
+      color: #20352b;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .auth-dialog::backdrop {
+      background: rgba(21, 62, 50, 0.58);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .auth-tabs button {
+      border: 1px solid #cbd5ce;
+      border-radius: 8px;
+      padding: 10px;
+      background: #f5f7f5;
+      color: #20352b;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .auth-tabs button.active {
+      background: #153e32;
+      color: white;
+      border-color: #153e32;
+    }
+
+    .auth-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .auth-form label {
+      display: grid;
+      gap: 6px;
+      font-weight: bold;
+    }
+
+    .auth-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .auth-error {
+      min-height: 20px;
+      color: #a12626;
+      font-size: 14px;
+    }
+
+    #accountName {
+      color: #d7f36b;
+      font-weight: bold;
+    }
+
     .consent-close {
       background: #e8eee9;
       color: #20352b;
@@ -429,6 +496,50 @@
     </div>
   </dialog>
 
+  <dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
+    <h2 id="authTitle">Бүртгэл болон нэвтрэлт</h2>
+    <div class="auth-tabs">
+      <button id="showLogin" class="active" type="button">Нэвтрэх</button>
+      <button id="showRegister" type="button">Бүртгүүлэх</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <label>
+        Имэйл
+        <input id="loginEmail" type="email" autocomplete="email" required>
+      </label>
+      <label>
+        Нууц үг
+        <input id="loginPassword" type="password" autocomplete="current-password" minlength="6" required>
+      </label>
+      <p id="loginError" class="auth-error"></p>
+      <div class="auth-actions">
+        <button id="closeAuth" class="button consent-close" type="button">Хаах</button>
+        <button class="button" type="submit">Нэвтрэх</button>
+      </div>
+    </form>
+
+    <form id="registerForm" class="auth-form" hidden>
+      <label>
+        Нэр
+        <input id="registerName" autocomplete="name" required minlength="2">
+      </label>
+      <label>
+        Имэйл
+        <input id="registerEmail" type="email" autocomplete="email" required>
+      </label>
+      <label>
+        Нууц үг
+        <input id="registerPassword" type="password" autocomplete="new-password" minlength="6" required>
+      </label>
+      <p id="registerError" class="auth-error"></p>
+      <div class="auth-actions">
+        <button id="closeRegisterAuth" class="button consent-close" type="button">Хаах</button>
+        <button class="button" type="submit">Бүртгүүлэх</button>
+      </div>
+    </form>
+  </dialog>
+
   <header>
     <h2>Өсвөр насныханд хийж болох ажлын зарууд</h2>
     <nav>
@@ -436,6 +547,8 @@
       <a href="#about">Бидний тухай</a>
       <a href="#post" id="openJobForm">Зар оруулах</a>
       <a href="#wallet" id="openWallet">Миний Wallet</a>
+      <span id="accountName"></span>
+      <a href="#" id="openAuth">Нэвтрэх / Бүртгүүлэх</a>
     </nav>
   </header>
 
@@ -815,10 +928,137 @@
     const jobDialog = document.getElementById("jobDialog");
     const consentDialog = document.getElementById("consentDialog");
     const consentForm = document.getElementById("consentForm");
+    const authDialog = document.getElementById("authDialog");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const loginError = document.getElementById("loginError");
+    const registerError = document.getElementById("registerError");
     let returnToJobDialogAfterConsent = false;
+
+    async function hashPassword(password) {
+      const bytes = new TextEncoder().encode(password);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem("platformUsers") || "[]");
+    }
+
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem("currentUser") || "null");
+    }
+
+    function updateAccountUi() {
+      const user = getCurrentUser();
+      const accountName = document.getElementById("accountName");
+      const openAuth = document.getElementById("openAuth");
+
+      if (user) {
+        accountName.textContent = user.name;
+        openAuth.textContent = "Гарах";
+      } else {
+        accountName.textContent = "";
+        openAuth.textContent = "Нэвтрэх / Бүртгүүлэх";
+      }
+    }
+
+    function showLogin() {
+      loginForm.hidden = false;
+      registerForm.hidden = true;
+      document.getElementById("showLogin").classList.add("active");
+      document.getElementById("showRegister").classList.remove("active");
+      loginError.textContent = "";
+      registerError.textContent = "";
+    }
+
+    function showRegister() {
+      loginForm.hidden = true;
+      registerForm.hidden = false;
+      document.getElementById("showLogin").classList.remove("active");
+      document.getElementById("showRegister").classList.add("active");
+      loginError.textContent = "";
+      registerError.textContent = "";
+    }
+
+    document.getElementById("openAuth").addEventListener("click", event => {
+      event.preventDefault();
+      if (getCurrentUser()) {
+        localStorage.removeItem("currentUser");
+        updateAccountUi();
+        alert("Та системээс гарлаа.");
+        return;
+      }
+      showLogin();
+      authDialog.showModal();
+    });
+
+    document.getElementById("showLogin").addEventListener("click", showLogin);
+    document.getElementById("showRegister").addEventListener("click", showRegister);
+
+    document.getElementById("closeAuth").addEventListener("click", () => authDialog.close());
+    document.getElementById("closeRegisterAuth").addEventListener("click", () => authDialog.close());
+
+    registerForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const name = document.getElementById("registerName").value.trim();
+      const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+      const password = document.getElementById("registerPassword").value;
+      const users = getUsers();
+
+      if (users.some(user => user.email === email)) {
+        registerError.textContent = "Ийм имэйлээр бүртгэлтэй байна.";
+        return;
+      }
+
+      const user = {
+        name,
+        email,
+        passwordHash: await hashPassword(password)
+      };
+
+      users.push(user);
+      localStorage.setItem("platformUsers", JSON.stringify(users));
+      localStorage.setItem("currentUser", JSON.stringify({ name: user.name, email: user.email }));
+      registerForm.reset();
+      authDialog.close();
+      updateAccountUi();
+      alert("Бүртгэл амжилттай үүслээ!");
+    });
+
+    loginForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      const passwordHash = await hashPassword(password);
+      const user = getUsers().find(item =>
+        item.email === email && item.passwordHash === passwordHash
+      );
+
+      if (!user) {
+        loginError.textContent = "Имэйл эсвэл нууц үг буруу байна.";
+        return;
+      }
+
+      localStorage.setItem("currentUser", JSON.stringify({ name: user.name, email: user.email }));
+      loginForm.reset();
+      authDialog.close();
+      updateAccountUi();
+      alert("Амжилттай нэвтэрлээ!");
+    });
 
     document.getElementById("openJobForm").addEventListener("click", event => {
       event.preventDefault();
+      if (!getCurrentUser()) {
+        showLogin();
+        authDialog.showModal();
+        alert("Ажлын зар оруулахын өмнө нэвтрэнэ үү.");
+        return;
+      }
       jobDialog.showModal();
     });
 
@@ -909,6 +1149,7 @@
         alert("Зар амжилттай нэмэгдлээ!");
       });
 
+    updateAccountUi();
     renderJobs();
   </script>
 
