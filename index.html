@@ -337,50 +337,72 @@
     .auth-dialog {
       width: min(480px, calc(100% - 32px));
       margin: auto;
-      border: none;
-      border-radius: 12px;
-      padding: 24px;
-      color: #20352b;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      border: 1px solid #f1b84b;
+      border-radius: 8px;
+      padding: 28px;
+      color: #233149;
+      background: #fffdf7;
+      box-shadow: 0 22px 70px rgba(35, 49, 73, 0.34);
     }
 
     .auth-dialog::backdrop {
-      background: rgba(21, 62, 50, 0.58);
+      background: rgba(35, 49, 73, 0.68);
+    }
+
+    .auth-dialog h2 {
+      color: #233149;
+      font-size: 22px;
     }
 
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 16px 0;
+      gap: 6px;
+      margin: 18px 0;
+      padding: 4px;
+      border-radius: 8px;
+      background: #edf1f5;
     }
 
     .auth-tabs button {
-      border: 1px solid #cbd5ce;
-      border-radius: 8px;
-      padding: 10px;
-      background: #f5f7f5;
-      color: #20352b;
+      border: none;
+      border-radius: 6px;
+      padding: 11px;
+      background: transparent;
+      color: #526176;
       font: inherit;
       font-weight: bold;
       cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
     }
 
     .auth-tabs button.active {
-      background: #153e32;
-      color: white;
-      border-color: #153e32;
+      background: #233149;
+      color: #ffd166;
+      box-shadow: 0 3px 10px rgba(35, 49, 73, 0.18);
     }
 
     .auth-form {
       display: grid;
-      gap: 12px;
+      gap: 14px;
     }
 
     .auth-form label {
       display: grid;
-      gap: 6px;
+      gap: 7px;
+      color: #344258;
       font-weight: bold;
+    }
+
+    .auth-form input {
+      border-color: #ccd4df;
+      background: #ffffff;
+      border-radius: 6px;
+    }
+
+    .auth-form input:focus {
+      border-color: #f1b84b;
+      outline: 3px solid rgba(241, 184, 75, 0.18);
     }
 
     .auth-actions {
@@ -390,14 +412,19 @@
       margin-top: 6px;
     }
 
+    .auth-actions .button:not(.consent-close) {
+      background: #f1b84b;
+      color: #233149;
+    }
+
     .auth-error {
       min-height: 20px;
-      color: #a12626;
+      color: #b04444;
       font-size: 14px;
     }
 
     #accountName {
-      color: #d7f36b;
+      color: #ffd166;
       font-weight: bold;
     }
 
@@ -505,8 +532,9 @@
 
     <form id="loginForm" class="auth-form">
       <label>
-        Имэйл
-        <input id="loginEmail" type="email" autocomplete="email" required>
+        Утасны дугаар эсвэл имэйл
+        <input id="loginEmail" type="text" autocomplete="username"
+          placeholder="9911-2233 эсвэл name@example.com" required>
       </label>
       <label>
         Нууц үг
@@ -525,8 +553,9 @@
         <input id="registerName" autocomplete="name" required minlength="2">
       </label>
       <label>
-        Имэйл
-        <input id="registerEmail" type="email" autocomplete="email" required>
+        Утасны дугаар эсвэл имэйл
+        <input id="registerEmail" type="text" autocomplete="username"
+          placeholder="9911-2233 эсвэл name@example.com" required>
       </label>
       <label>
         Нууц үг
@@ -1005,18 +1034,18 @@
       event.preventDefault();
 
       const name = document.getElementById("registerName").value.trim();
-      const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+      const identifier = document.getElementById("registerEmail").value.trim().toLowerCase();
       const password = document.getElementById("registerPassword").value;
       const users = getUsers();
 
-      if (users.some(user => user.email === email)) {
-        registerError.textContent = "Ийм имэйлээр бүртгэлтэй байна.";
+      if (users.some(user => user.email === identifier)) {
+        registerError.textContent = "Ийм дугаар эсвэл имэйлээр бүртгэлтэй байна.";
         return;
       }
 
       const user = {
         name,
-        email,
+        email: identifier,
         passwordHash: await hashPassword(password)
       };
 
@@ -1032,15 +1061,15 @@
     loginForm.addEventListener("submit", async event => {
       event.preventDefault();
 
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const identifier = document.getElementById("loginEmail").value.trim().toLowerCase();
       const password = document.getElementById("loginPassword").value;
       const passwordHash = await hashPassword(password);
       const user = getUsers().find(item =>
-        item.email === email && item.passwordHash === passwordHash
+        item.email === identifier && item.passwordHash === passwordHash
       );
 
       if (!user) {
-        loginError.textContent = "Имэйл эсвэл нууц үг буруу байна.";
+        loginError.textContent = "Дугаар/имэйл эсвэл нууц үг буруу байна.";
         return;
       }
 
