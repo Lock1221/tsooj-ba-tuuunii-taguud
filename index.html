@@ -1,0 +1,916 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Өсвөр насныханд хийж болох ажлын зарууд</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7f5;
+      color: #20352b;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #153e32;
+      color: white;
+      padding: 18px 8%;
+      padding-right: 250px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    header h2 {
+      font-size: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+    }
+
+    .hero {
+      background: #153e32;
+      color: white;
+      padding: 65px 8%;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #d5e8d9;
+      margin-bottom: 25px;
+    }
+
+    .button {
+      background: #d7f36b;
+      color: #153e32;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 12px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea {
+      padding: 12px;
+      border: 1px solid #cbd5ce;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+      width: 100%;
+    }
+
+    .filters input {
+      flex: 2;
+      min-width: 200px;
+    }
+
+    .filters select {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .jobs {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit, minmax(260px, 1fr)
+      );
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .job {
+      background: white;
+      border: 1px solid #e0e8e1;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .job h3 {
+      margin-bottom: 8px;
+    }
+
+    .job p {
+      margin: 7px 0;
+      color: #58685e;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e6f5e8;
+      color: #24633e;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .job button {
+      margin-top: 12px;
+    }
+
+    .section {
+      margin-top: 55px;
+    }
+
+    .section h2 {
+      margin-bottom: 12px;
+    }
+
+    .form {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #e0e8e1;
+      display: grid;
+      gap: 14px;
+      max-width: 650px;
+      margin-top: 20px;
+    }
+
+    .form label {
+      font-weight: bold;
+      display: grid;
+      gap: 6px;
+    }
+
+    .consent-button {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      z-index: 1000;
+      padding: 10px 14px;
+      border: 1px solid #2e7d32;
+      border-radius: 999px;
+      background: #2e7d32;
+      color: #ffffff;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .consent-dialog {
+      width: min(520px, calc(100% - 32px));
+      margin: auto;
+      border: none;
+      border-radius: 14px;
+      padding: 0;
+      color: #20352b;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .consent-dialog::backdrop {
+      background: rgba(21, 62, 50, 0.58);
+    }
+
+    .job-dialog {
+      width: min(700px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      overflow-y: auto;
+      margin: auto;
+      border: none;
+      border-radius: 14px;
+      padding: 24px;
+      color: #20352b;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .job-dialog::backdrop {
+      background: rgba(21, 62, 50, 0.58);
+    }
+
+    .wallet-dialog {
+      width: min(560px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      overflow-y: auto;
+      margin: auto;
+      border: none;
+      border-radius: 14px;
+      padding: 24px;
+      color: #20352b;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .wallet-dialog::backdrop {
+      background: rgba(21, 62, 50, 0.58);
+    }
+
+    .wallet-dialog h2 {
+      margin-bottom: 12px;
+    }
+
+    .wallet-balance {
+      background: #153e32;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .wallet-balance p {
+      color: #d5e8d9;
+    }
+
+    .wallet-balance strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 32px;
+    }
+
+    .wallet-dialog h3 {
+      margin: 20px 0 10px;
+    }
+
+    .wallet-transactions {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .wallet-transaction {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #e0e8e1;
+      border-radius: 10px;
+    }
+
+    .wallet-transaction p {
+      color: #58685e;
+      font-size: 14px;
+    }
+
+    .wallet-amount {
+      color: #24633e;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .wallet-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    .job-dialog h2 {
+      margin-bottom: 8px;
+    }
+
+    .job-dialog .form {
+      max-width: none;
+      margin-top: 16px;
+      padding: 0;
+      border: none;
+    }
+
+    .consent-content {
+      display: grid;
+      gap: 14px;
+      padding: 24px;
+    }
+
+    .consent-content h2 {
+      padding-right: 35px;
+    }
+
+    .consent-content label {
+      display: grid;
+      gap: 6px;
+      font-weight: bold;
+    }
+
+    .consent-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: normal;
+    }
+
+    .consent-check input {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      margin-top: 3px;
+    }
+
+    .consent-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .consent-close {
+      background: #e8eee9;
+      color: #20352b;
+    }
+
+    footer {
+      background: #153e32;
+      color: white;
+      padding: 25px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .note {
+      color: #58685e;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      header {
+        padding: 64px 5% 18px;
+        padding-right: 5%;
+      }
+
+      .consent-button {
+        top: 12px;
+        right: 12px;
+        max-width: calc(100% - 24px);
+        font-size: 14px;
+      }
+
+      nav a {
+        margin-left: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="openConsent" class="consent-button" type="button">
+    Эцэг эхийн зөвшөөрөл
+  </button>
+
+  <dialog id="consentDialog" class="consent-dialog">
+    <form id="consentForm" class="consent-content">
+      <h2>Эцэг эхийн зөвшөөрөл</h2>
+
+      <label>
+        Эцэг эх / асран хамгаалагчийн нэр
+        <input id="guardianName" required
+          placeholder="Жишээ: Батболд Пүрэвдорж">
+      </label>
+
+      <label>
+        Эцэг эх / асран хамгаалагчийн утас
+        <input id="guardianPhone" type="tel" required
+          pattern="[0-9+() -]{8,}"
+          placeholder="Жишээ: 9911-2233">
+      </label>
+
+      <label class="consent-check">
+        <input id="guardianConsent" type="checkbox" required>
+        <span>Эцэг эх эсвэл асран хамгаалагч энэ ажлын зар болон оролцоог зөвшөөрсөн.</span>
+      </label>
+
+      <div class="consent-actions">
+        <button id="closeConsent" class="button consent-close" type="button">Хаах</button>
+        <button class="button" type="submit">Хадгалах</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="walletDialog" class="wallet-dialog" aria-labelledby="walletTitle">
+    <h2 id="walletTitle">Миний Wallet</h2>
+    <div class="wallet-balance">
+      <p>Жишээ үлдэгдэл</p>
+      <strong id="walletBalance">0₮</strong>
+    </div>
+    <p class="note">
+      Энэ бол зөвхөн демо жишээ. Энд харагдах дүн бодит цалин биш бөгөөд
+      дансанд шилжээгүй, авах боломжгүй.
+    </p>
+    <h3>Жишээ орлогууд</h3>
+    <ul id="walletTransactions" class="wallet-transactions"></ul>
+    <div class="wallet-actions">
+      <button id="closeWallet" class="button consent-close" type="button">Хаах</button>
+    </div>
+  </dialog>
+
+  <header>
+    <h2>Өсвөр насныханд хийж болох ажлын зарууд</h2>
+    <nav>
+      <a href="#jobs">Ажил хайх</a>
+      <a href="#about">Бидний тухай</a>
+      <a href="#post" id="openJobForm">Зар оруулах</a>
+      <a href="#wallet" id="openWallet">Миний Wallet</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Өсвөр насныханд хийж болох ажлын зарууд</h1>
+    <p>
+      Өөрийн ур чадвараа ашиглан аюулгүй,
+      цагийн ажил олоорой.
+    </p>
+    <a href="#jobs" class="button">Ажил хайх</a>
+  </section>
+
+  <main>
+
+    <section id="jobs">
+      <h2>Ажлын зарууд</h2>
+      <p>16+ насныханд тохирч болох хөнгөн ажлын жишээнүүдээс сонгоорой.</p>
+
+      <div class="filters">
+        <input
+          id="search"
+          type="text"
+          placeholder="Ажлын нэрээр хайх..."
+        >
+
+        <select id="category">
+          <option value="all">Бүх төрлийн ажил</option>
+          <option value="Хичээл заах">Хичээл заах</option>
+          <option value="Хүүхэд харах туслах">Хүүхэд харах туслах</option>
+          <option value="Зураг, видео">Зураг, видео</option>
+          <option value="Дизайн, контент">Дизайн, контент</option>
+          <option value="Орчуулга, бичвэр">Орчуулга, бичвэр</option>
+          <option value="Дэлгүүрийн туслах">Дэлгүүрийн туслах</option>
+          <option value="Үйлчилгээний туслах">Үйлчилгээний туслах</option>
+          <option value="Арга хэмжээний туслах">Арга хэмжээний туслах</option>
+          <option value="Амьтан, ургамал арчлах">Амьтан, ургамал арчлах</option>
+          <option value="Бусад аюулгүй ажил">Бусад аюулгүй ажил</option>
+        </select>
+      </div>
+
+      <div class="jobs" id="jobList"></div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>Өсвөр насныханд зориулсан ажлын платформ</h2>
+      <p>
+        Энэ сайт нь 16-аас дээш насныханд
+        тохирсон цагийн ажлын мэдээллийг
+        нэг дор хүргэх платформ юм.
+      </p>
+      <p>
+        Бид өсвөр насныханд ур чадвараа хөгжүүлж,
+        ажлын туршлага хуримтлуулахад тусална.
+      </p>
+      <p class="note">
+        Ажлын цаг, хийх үүрэг, насны шаардлага нь хууль болон ажлын байрнаас
+        хамаарна. Ажил эхлэхээсээ өмнө эцэг эх/асран хамгаалагчтайгаа ярилцаж,
+        ажил олгогчоос нөхцөлийг баталгаажуулаарай. Аюултай ажил болон шөнийн
+        ээлжийг сонгохгүй байхыг зөвлөж байна.
+      </p>
+    </section>
+
+    <dialog id="jobDialog" class="job-dialog">
+      <section id="post">
+      <h2>Ажлын зар оруулах</h2>
+      <p>
+        Ажил олгогч ажлын мэдээллээ энд оруулна.
+      </p>
+
+      <form id="jobForm" class="form">
+        <label>
+          Ажлын нэр
+          <input id="jobTitle" required
+            placeholder="Жишээ: Англи хэлний багш">
+        </label>
+
+        <label>
+          Ажлын төрөл
+          <select id="jobCategory" required>
+            <option value="">Сонгоно уу</option>
+            <option>Хичээл заах</option>
+            <option>Хүүхэд харах туслах</option>
+            <option>Зураг, видео</option>
+            <option>Дизайн, контент</option>
+            <option>Орчуулга, бичвэр</option>
+            <option>Дэлгүүрийн туслах</option>
+            <option>Үйлчилгээний туслах</option>
+            <option>Арга хэмжээний туслах</option>
+            <option>Амьтан, ургамал арчлах</option>
+            <option>Бусад аюулгүй ажил</option>
+          </select>
+        </label>
+
+        <label>
+          Цалин
+          <input id="jobSalary" required
+            placeholder="Жишээ: 20,000₮ / цаг">
+        </label>
+
+        <label>
+          Ажлын цаг
+          <input id="jobTime" required
+            placeholder="Жишээ: Бямба гарагт 10-14 цаг">
+        </label>
+
+        <label>
+          Ажлын тайлбар
+          <textarea id="jobDescription" rows="4"
+            required placeholder="Ажлын тухай мэдээлэл..."></textarea>
+        </label>
+
+        <button class="button" type="submit">
+          Зар нэмэх
+        </button>
+      </form>
+
+      <button id="closeJobForm" class="button consent-close" type="button">
+        Хаах
+      </button>
+
+      <p class="note">
+        Доорх зарууд нь ажлын жишээ бөгөөд бодит ажлын санал биш.
+        Шинээр оруулсан зарууд зөвхөн энэ браузерт хадгалагдана.
+      </p>
+      </section>
+    </dialog>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Өсвөр насныханд хийж болох ажлын зарууд</p>
+    <p>Аюулгүй ажил хайх, ур чадвараа хөгжүүлэх.</p>
+  </footer>
+
+  <script>
+    const sampleJobs = [
+      {
+        title: "Англи хэлний давтлага",
+        category: "Хичээл заах",
+        salary: "15,000₮ / цаг",
+        time: "Бямба, Ням гараг",
+        description:
+          "Бага ангийн хүүхдэд англи хэлний анхан шатны хичээл заана."
+      },
+      {
+        title: "Математикийн давтлага",
+        category: "Хичээл заах",
+        salary: "Тохиролцоно",
+        time: "Хичээлийн дараа эсвэл амралтын өдөр",
+        description:
+          "Сурагчдад математикийн бодлого, гэрийн даалгаврыг ойлгож хийхэд нь тусална."
+      },
+      {
+        title: "SAT математикийн бэлтгэл",
+        category: "Хичээл заах",
+        salary: "Тохиролцоно",
+        time: "Уян хатан, зайнаас эсвэл тохирсон газарт",
+        description:
+          "SAT Math-ийн сэдэв, жишиг бодлогоор давтлага хийнэ. Бэлтгэлийг өөрийн мэдлэгийн түвшинд тохируулна."
+      },
+      {
+        title: "Үндэсний бичгийн давтлага",
+        category: "Хичээл заах",
+        salary: "Тохиролцоно",
+        time: "Хичээлийн дараа эсвэл амралтын өдөр",
+        description:
+          "Үндэсний бичгийн унших, бичих болон зөв бичих дасгал дээр сурагчтай хамт ажиллана."
+      },
+      {
+        title: "Физик, химийн хичээлийн туслах",
+        category: "Хичээл заах",
+        salary: "Тохиролцоно",
+        time: "Уян хатан",
+        description:
+          "Суурь ойлголт, томьёо болон даалгаврыг тайлбарлаж, сурагчид бие даан бодоход нь чиглүүлнэ."
+      },
+      {
+        title: "Хүүхэд харах туслах",
+        category: "Хүүхэд харах туслах",
+        salary: "20,000₮ / цаг",
+        time: "Өдөрт 2-3 цаг",
+        description:
+          "Эцэг эх эсвэл насанд хүрсэн хүн дэргэд байхад хүүхэдтэй тоглож, ном уншиж өгнө."
+      },
+      {
+        title: "Арга хэмжээний зурагчин",
+        category: "Зураг, видео",
+        salary: "50,000₮ / ажил",
+        time: "Амралтын өдөр",
+        description:
+          "Жижиг арга хэмжээний зураг авч, сонгосон зургуудыг засварлана."
+      },
+      {
+        title: "Сошиал медиа постын дизайнер",
+        category: "Дизайн, контент",
+        salary: "Тохиролцоно",
+        time: "Уян хатан, зайнаас",
+        description:
+          "Жижиг бизнесийн сошиал хуудаст зориулж зурагт пост, энгийн баннер бэлтгэнэ."
+      },
+      {
+        title: "Богино текст орчуулагч",
+        category: "Орчуулга, бичвэр",
+        salary: "Тохиролцоно",
+        time: "Уян хатан, зайнаас",
+        description:
+          "Өөрийн сайн мэддэг хэлнээс богино, энгийн текст орчуулж эсвэл шивж бэлтгэнэ."
+      },
+      {
+        title: "Дэлгүүрийн бараа өрөлтийн туслах",
+        category: "Дэлгүүрийн туслах",
+        salary: "Тохиролцоно",
+        time: "Өдрийн цагаар, тохиролцоно",
+        description:
+          "Хөнгөн барааг ангилж өрөх, шошго наах зэрэг аюулгүй ажлыг насанд хүрсэн ажилтны заавраар хийнэ."
+      },
+      {
+        title: "Кафены үйлчилгээний туслах",
+        category: "Үйлчилгээний туслах",
+        salary: "Тохиролцоно",
+        time: "Өдрийн цагаар, тохиролцоно",
+        description:
+          "Хөнгөн, аюулгүй ажилд тусална. Халуун төхөөрөмж, хутга болон насанд хүрэгчдэд зориулсан бүтээгдэхүүнтэй ажиллахгүй."
+      },
+      {
+        title: "Өдрийн арга хэмжээний туслах",
+        category: "Арга хэмжээний туслах",
+        salary: "Тохиролцоно",
+        time: "Тохирсон өдөр, өдрийн цагаар",
+        description:
+          "Бүртгэл, мэдээлэл тараах, хөнгөн хэрэгсэл эмхлэхэд насанд хүрсэн зохион байгуулагчийн хяналт дор тусална."
+      },
+      {
+        title: "Гэрийн тэжээвэр амьтан салхилуулах",
+        category: "Амьтан, ургамал арчлах",
+        salary: "Тохиролцоно",
+        time: "Өдрийн цагаар, тохиролцоно",
+        description:
+          "Эзний зөвшөөрөл, зааврын дагуу танил, номхон амьтныг аюулгүй орчинд салхилуулж, ус хоолыг нь өгнө."
+      },
+      {
+        title: "Ургамал услах, арчлах",
+        category: "Амьтан, ургамал арчлах",
+        salary: "Тохиролцоно",
+        time: "Уян хатан",
+        description:
+          "Гэр, оффисын ургамлыг усалж, хөнгөн арчилгаа хийнэ."
+      }
+    ];
+
+    let jobs = [
+      ...sampleJobs,
+      ...JSON.parse(
+        localStorage.getItem("myJobs") || "[]"
+      )
+    ];
+
+    const jobList = document.getElementById("jobList");
+    const search = document.getElementById("search");
+    const category = document.getElementById("category");
+    const walletDialog = document.getElementById("walletDialog");
+    const demoWalletTransactions = [
+      { title: "Англи хэлний давтлага", detail: "Жишээ орлого", amount: 15000 },
+      { title: "Арга хэмжээний зурагчин", detail: "Жишээ орлого", amount: 50000 }
+    ];
+
+    function renderWallet() {
+      const balance = demoWalletTransactions.reduce(
+        (total, transaction) => total + transaction.amount,
+        0
+      );
+      const formatCurrency = amount =>
+        new Intl.NumberFormat("mn-MN").format(amount) + "₮";
+      const transactionList = document.getElementById("walletTransactions");
+
+      document.getElementById("walletBalance").textContent =
+        formatCurrency(balance);
+      transactionList.replaceChildren();
+
+      demoWalletTransactions.forEach(transaction => {
+        const item = document.createElement("li");
+        item.className = "wallet-transaction";
+
+        const details = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = transaction.title;
+        const detail = document.createElement("p");
+        detail.textContent = transaction.detail;
+        details.append(title, detail);
+
+        const amount = document.createElement("span");
+        amount.className = "wallet-amount";
+        amount.textContent = "+" + formatCurrency(transaction.amount);
+
+        item.append(details, amount);
+        transactionList.appendChild(item);
+      });
+    }
+
+    document.getElementById("openWallet").addEventListener("click", event => {
+      event.preventDefault();
+      renderWallet();
+      walletDialog.showModal();
+    });
+
+    document.getElementById("closeWallet").addEventListener("click", () => {
+      walletDialog.close();
+    });
+
+    function renderJobs() {
+      const word = search.value.toLowerCase();
+      const type = category.value;
+
+      const filtered = jobs.filter(job => {
+        const searchableText =
+          `${job.title} ${job.category} ${job.description}`.toLowerCase();
+        const matchesWord = searchableText.includes(word);
+
+        const matchesType =
+          type === "all" || job.category === type;
+
+        return matchesWord && matchesType;
+      });
+
+      jobList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        jobList.innerHTML = "<p>Зар олдсонгүй.</p>";
+        return;
+      }
+
+      filtered.forEach(job => {
+        const card = document.createElement("article");
+        card.className = "job";
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = job.category;
+
+        const title = document.createElement("h3");
+        title.textContent = job.title;
+
+        const salary = document.createElement("p");
+        salary.textContent = "Цалин: " + job.salary;
+
+        const time = document.createElement("p");
+        time.textContent = "Цаг: " + job.time;
+
+        const description = document.createElement("p");
+        description.textContent = job.description;
+
+        const button = document.createElement("button");
+        button.className = "button";
+        button.textContent = "Дэлгэрэнгүй";
+
+        button.onclick = () => {
+          alert(
+            job.title + "\n\n" +
+            job.description + "\n\n" +
+            "Цалин: " + job.salary + "\n" +
+            "Цаг: " + job.time
+          );
+        };
+
+        card.append(
+          tag, title, salary, time,
+          description, button
+        );
+
+        jobList.appendChild(card);
+      });
+    }
+
+    search.addEventListener("input", renderJobs);
+    category.addEventListener("change", renderJobs);
+
+    const jobDialog = document.getElementById("jobDialog");
+    const consentDialog = document.getElementById("consentDialog");
+    const consentForm = document.getElementById("consentForm");
+    let returnToJobDialogAfterConsent = false;
+
+    document.getElementById("openJobForm").addEventListener("click", event => {
+      event.preventDefault();
+      jobDialog.showModal();
+    });
+
+    document.getElementById("closeJobForm").addEventListener("click", () => {
+      jobDialog.close();
+    });
+
+    document.getElementById("openConsent").addEventListener("click", () => {
+      consentDialog.showModal();
+    });
+
+    document.getElementById("closeConsent").addEventListener("click", () => {
+      consentDialog.close();
+      if (returnToJobDialogAfterConsent) {
+        returnToJobDialogAfterConsent = false;
+        jobDialog.showModal();
+      }
+    });
+
+    consentForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const consent = {
+        name: document.getElementById("guardianName").value,
+        phone: document.getElementById("guardianPhone").value,
+        approved: document.getElementById("guardianConsent").checked
+      };
+
+      localStorage.setItem("guardianConsent", JSON.stringify(consent));
+      consentDialog.close();
+      alert("Эцэг эхийн зөвшөөрөл хадгалагдлаа!");
+      if (returnToJobDialogAfterConsent) {
+        returnToJobDialogAfterConsent = false;
+        jobDialog.showModal();
+      }
+    });
+
+    const savedConsent = JSON.parse(
+      localStorage.getItem("guardianConsent") || "null"
+    );
+
+    if (savedConsent) {
+      document.getElementById("guardianName").value = savedConsent.name || "";
+      document.getElementById("guardianPhone").value = savedConsent.phone || "";
+      document.getElementById("guardianConsent").checked = savedConsent.approved === true;
+    }
+
+    document.getElementById("jobForm")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const guardianName = document.getElementById("guardianName").value.trim();
+        const guardianPhone = document.getElementById("guardianPhone").value.trim();
+        const guardianApproved = document.getElementById("guardianConsent").checked;
+
+        if (!guardianName || !guardianPhone || !guardianApproved) {
+          returnToJobDialogAfterConsent = true;
+          jobDialog.close();
+          consentDialog.showModal();
+          alert("Ажлын зарыг нийтлэхийн өмнө эцэг эхийн зөвшөөрөл өгнө үү.");
+          return;
+        }
+
+        const newJob = {
+          title: document.getElementById("jobTitle").value,
+          category: document.getElementById("jobCategory").value,
+          salary: document.getElementById("jobSalary").value,
+          time: document.getElementById("jobTime").value,
+          description: document.getElementById("jobDescription").value,
+          guardianConsent: guardianApproved,
+          guardianName,
+          guardianPhone
+        };
+
+        jobs.push(newJob);
+
+        const savedJobs = jobs.slice(sampleJobs.length);
+
+        localStorage.setItem(
+          "myJobs",
+          JSON.stringify(savedJobs)
+        );
+
+        renderJobs();
+        this.reset();
+        jobDialog.close();
+
+        alert("Зар амжилттай нэмэгдлээ!");
+      });
+
+    renderJobs();
+  </script>
+
+</body>
+</html>
