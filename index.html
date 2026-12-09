@@ -447,31 +447,799 @@
       margin-top: 12px;
     }
 
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 30px;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0 8px;
+    }
+
+    .stat {
+      background: #ffffff;
+      border: 1px solid #e0e8e1;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: #153e32;
+      font-size: 24px;
+    }
+
+    .filter-actions {
+      display: grid;
+      grid-template-columns: minmax(170px, 1fr) minmax(170px, 1fr) minmax(150px, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .job {
+      position: relative;
+    }
+
+    .job-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .favorite-button {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      padding: 0;
+      border: 1px solid #cbd5ce;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #153e32;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .favorite-button.active {
+      background: #fff3a6;
+      border-color: #ddb84b;
+    }
+
+    .job-meta {
+      display: grid;
+      gap: 5px;
+      margin: 10px 0;
+    }
+
+    .detail-dialog {
+      width: min(620px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      overflow-y: auto;
+      margin: auto;
+      border: none;
+      border-radius: 12px;
+      padding: 24px;
+      color: #20352b;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .detail-dialog::backdrop {
+      background: rgba(21, 62, 50, 0.58);
+    }
+
+    .detail-dialog h2 {
+      margin: 8px 0;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .detail-grid div {
+      padding: 12px;
+      border: 1px solid #e0e8e1;
+      border-radius: 8px;
+    }
+
+    .detail-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px dashed #bdcbbf;
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    /* Monochrome theme */
+    body {
+      background: #f5f5f5;
+      color: #111111;
+    }
+
+    header,
+    .hero,
+    footer,
+    .wallet-balance {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .hero p,
+    .wallet-balance p {
+      color: #d4d4d4;
+    }
+
+    .button,
+    .consent-button,
+    .auth-actions .button:not(.consent-close) {
+      background: #111111;
+      color: #ffffff;
+      border: 1px solid #111111;
+    }
+
+    .button:hover,
+    .consent-button:hover,
+    .auth-actions .button:not(.consent-close):hover {
+      background: #333333;
+    }
+
+    .consent-button {
+      border-color: #111111;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .job,
+    .form,
+    .stat,
+    .detail-grid div,
+    .wallet-transaction,
+    .empty-state {
+      background: #ffffff;
+      border-color: #d4d4d4;
+    }
+
+    input,
+    select,
+    textarea,
+    .auth-form input {
+      background: #ffffff;
+      border-color: #c8c8c8;
+      color: #111111;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus,
+    .auth-form input:focus {
+      border-color: #111111;
+      outline: 3px solid rgba(0, 0, 0, 0.10);
+    }
+
+    .job p,
+    .note,
+    .wallet-transaction p {
+      color: #606060;
+    }
+
+    .tag {
+      background: #eeeeee;
+      color: #111111;
+      border: 1px solid #d4d4d4;
+    }
+
+    .stat strong,
+    .wallet-amount,
+    .wallet-balance strong {
+      color: #111111;
+    }
+
+    .wallet-balance strong {
+      color: #ffffff;
+    }
+
+    .favorite-button,
+    .consent-close {
+      background: #ffffff;
+      border-color: #bdbdbd;
+      color: #111111;
+    }
+
+    .favorite-button.active {
+      background: #eeeeee;
+      border-color: #111111;
+    }
+
+    .consent-dialog,
+    .job-dialog,
+    .wallet-dialog,
+    .detail-dialog,
+    .auth-dialog {
+      color: #111111;
+      background: #ffffff;
+      border-color: #bdbdbd;
+    }
+
+    .consent-dialog::backdrop,
+    .job-dialog::backdrop,
+    .wallet-dialog::backdrop,
+    .detail-dialog::backdrop,
+    .auth-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.62);
+    }
+
+    .auth-dialog {
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.34);
+    }
+
+    .auth-dialog h2,
+    .auth-form label {
+      color: #111111;
+    }
+
+    .auth-tabs {
+      background: #eeeeee;
+    }
+
+    .auth-tabs button {
+      color: #555555;
+    }
+
+    .auth-tabs button.active {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    #accountName {
+      color: #ffffff;
+    }
+
+    :root {
+      --bg: #f4f4f4;
+      --surface: #ffffff;
+      --surface-soft: #eeeeee;
+      --text: #111111;
+      --muted: #666666;
+      --border: #d4d4d4;
+      --inverse: #111111;
+      --inverse-text: #ffffff;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    body.dark-mode {
+      --bg: #0c0c0c;
+      --surface: #171717;
+      --surface-soft: #242424;
+      --text: #f5f5f5;
+      --muted: #b7b7b7;
+      --border: #353535;
+      --inverse: #f5f5f5;
+      --inverse-text: #111111;
+      background: #0c0c0c;
+      color: #f5f5f5;
+    }
+
+    body:not(.dark-mode) {
+      background: #f4f4f4;
+      color: #111111;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      min-height: 76px;
+      padding: 14px 5%;
+      background: var(--inverse);
+      color: var(--inverse-text);
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h2 {
+      max-width: 260px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav a {
+      margin-left: 0;
+      padding: 9px 10px;
+      color: var(--inverse-text);
+      font-size: 14px;
+      border-radius: 6px;
+    }
+
+    nav a:hover {
+      background: rgba(127, 127, 127, 0.18);
+    }
+
+    #accountName {
+      color: var(--inverse-text);
+      margin: 0 6px;
+    }
+
+    #themeToggle {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid rgba(127, 127, 127, 0.55);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--inverse-text);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .consent-button {
+      top: 84px;
+      right: 18px;
+      background: var(--inverse);
+      color: var(--inverse-text);
+      border-color: var(--inverse);
+    }
+
+    .hero {
+      min-height: 440px;
+      display: grid;
+      align-items: center;
+      padding: 70px 8%;
+      text-align: left;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.68) 58%, rgba(0, 0, 0, 0.18) 100%),
+        url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85") center/cover;
+      color: #ffffff;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 620px;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 520px;
+      color: #e4e4e4;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .button {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #ffffff;
+    }
+
+    .hero-actions .button.secondary {
+      background: transparent;
+      color: #ffffff;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 50px 20px 20px;
+    }
+
+    .job,
+    .form,
+    .stat,
+    .detail-grid div,
+    .wallet-transaction,
+    .empty-state,
+    input,
+    select,
+    textarea,
+    .auth-form input {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .job {
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    body.dark-mode .job,
+    body.dark-mode .form,
+    body.dark-mode .stat,
+    body.dark-mode .detail-dialog,
+    body.dark-mode .job-dialog,
+    body.dark-mode .consent-dialog,
+    body.dark-mode .wallet-dialog,
+    body.dark-mode .auth-dialog {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .job-meta p,
+    .job p,
+    .note,
+    .wallet-transaction p {
+      color: var(--muted);
+    }
+
+    .tag {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .filter-actions {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      grid-template-columns: repeat(6, minmax(150px, 1fr));
+    }
+
+    .button,
+    .consent-button,
+    .auth-actions .button:not(.consent-close) {
+      background: var(--inverse);
+      color: var(--inverse-text);
+      border: 1px solid var(--inverse);
+    }
+
+    .consent-close,
+    .favorite-button {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .favorite-button.active {
+      background: var(--surface-soft);
+      border-color: var(--text);
+    }
+
+    .job {
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .job:hover {
+      transform: translateY(-4px);
+      border-color: var(--text);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.10);
+    }
+
+    .button,
+    #themeToggle,
+    .favorite-button {
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .button:active,
+    #themeToggle:active,
+    .favorite-button:active {
+      transform: scale(0.97);
+    }
+
+    .results-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    #resultCount {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .reset-button {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: bold;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 5000;
+      width: min(360px, calc(100% - 32px));
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--inverse);
+      color: var(--inverse-text);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .auth-tabs {
+      background: var(--surface-soft);
+    }
+
+    .auth-tabs button.active {
+      background: var(--inverse);
+      color: var(--inverse-text);
+    }
+
+    .auth-dialog,
+    .consent-dialog,
+    .job-dialog,
+    .wallet-dialog,
+    .detail-dialog {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .auth-dialog h2,
+    .auth-form label {
+      color: var(--text);
+    }
+
+    body:not(.dark-mode) .job,
+    body:not(.dark-mode) .form,
+    body:not(.dark-mode) .stat,
+    body:not(.dark-mode) .detail-dialog,
+    body:not(.dark-mode) .job-dialog,
+    body:not(.dark-mode) .consent-dialog,
+    body:not(.dark-mode) .wallet-dialog,
+    body:not(.dark-mode) .auth-dialog,
+    body:not(.dark-mode) .about-dialog {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    body:not(.dark-mode) .job p,
+    body:not(.dark-mode) .job-meta p,
+    body:not(.dark-mode) .note,
+    body:not(.dark-mode) .wallet-transaction p,
+    body:not(.dark-mode) .detail-dialog p,
+    body:not(.dark-mode) .about-dialog p,
+    body:not(.dark-mode) .about-grid span {
+      color: #606060;
+    }
+
+    body:not(.dark-mode) .stat strong,
+    body:not(.dark-mode) .wallet-amount,
+    body:not(.dark-mode) .detail-dialog h2,
+    body:not(.dark-mode) .about-dialog h2,
+    body:not(.dark-mode) .about-grid strong {
+      color: #111111;
+    }
+
+    body.dark-mode .stat strong,
+    body.dark-mode .wallet-amount,
+    body.dark-mode .detail-dialog h2,
+    body.dark-mode .detail-dialog p,
+    body.dark-mode .detail-grid strong,
+    body.dark-mode .about-dialog h2,
+    body.dark-mode .about-dialog p,
+    body.dark-mode .about-grid strong,
+    body.dark-mode .about-grid span,
+    body.dark-mode .auth-dialog h2,
+    body.dark-mode .auth-form label {
+      color: #f5f5f5;
+    }
+
+    .about-dialog {
+      width: min(680px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      overflow-y: auto;
+      margin: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.34);
+    }
+
+    .about-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.62);
+    }
+
+    .about-content {
+      padding: 32px;
+    }
+
+    .about-content h2 {
+      max-width: 520px;
+      margin: 8px 0 14px;
+      font-size: 32px;
+      line-height: 1.15;
+    }
+
+    .about-kicker {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .about-grid div {
+      min-height: 92px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-soft);
+    }
+
+    .about-grid strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 18px;
+    }
+
+    .about-grid span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .about-content {
+        padding: 24px 20px;
+      }
+
+      .about-content h2 {
+        font-size: 26px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .stats,
+      .filter-actions,
+      .detail-grid {
+        grid-template-columns: 1fr;
       }
 
       header {
-        padding: 64px 5% 18px;
-        padding-right: 5%;
+        position: relative;
+        min-height: auto;
+        padding: 14px 18px;
       }
 
-      .consent-button {
-        top: 12px;
-        right: 12px;
-        max-width: calc(100% - 24px);
-        font-size: 14px;
+      header h2 {
+        max-width: none;
+      }
+
+      nav {
+        width: 100%;
+        overflow-x: visible;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 2px;
+        padding: 4px 0;
       }
 
       nav a {
-        margin-left: 8px;
+        white-space: nowrap;
+        padding: 7px 6px;
+        font-size: 12px;
       }
+
+      #themeToggle {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+      }
+
+      .hero {
+        min-height: 390px;
+        padding: 56px 20px;
+        background-position: 62% center;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      main {
+        padding: 36px 16px 10px;
+      }
+
+      .consent-button {
+        display: none;
+      }
+
+      .filter-actions {
+        gap: 8px;
+      }
+
+      .jobs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    body.dark-mode {
+      background: #0c0c0c !important;
+      color: #f5f5f5 !important;
+    }
+
+    body:not(.dark-mode) {
+      background: #f4f4f4 !important;
+      color: #111111 !important;
+    }
+
+    body.dark-mode main,
+    body.dark-mode .section {
+      color: #f5f5f5;
     }
   </style>
 </head>
 
 <body>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <button id="openConsent" class="consent-button" type="button">
     Эцэг эхийн зөвшөөрөл
@@ -570,24 +1338,31 @@
   </dialog>
 
   <header>
-    <h2>Өсвөр насныханд хийж болох ажлын зарууд</h2>
+    <h2>Өсвөр насны<br>ажлын платформ</h2>
     <nav>
       <a href="#jobs">Ажил хайх</a>
-      <a href="#about">Бидний тухай</a>
+      <a href="#about" id="openAbout">Бидний тухай</a>
       <a href="#post" id="openJobForm">Зар оруулах</a>
-      <a href="#wallet" id="openWallet">Миний Wallet</a>
+      <a href="#wallet" id="openWallet">Wallet</a>
       <span id="accountName"></span>
-      <a href="#" id="openAuth">Нэвтрэх / Бүртгүүлэх</a>
+      <a href="#" id="openAuth">Нэвтрэх</a>
+      <button id="themeToggle" type="button" aria-label="Гэрэлт горим солих">☾</button>
     </nav>
   </header>
 
   <section class="hero">
-    <h1>Өсвөр насныханд хийж болох ажлын зарууд</h1>
-    <p>
-      Өөрийн ур чадвараа ашиглан аюулгүй,
-      цагийн ажил олоорой.
-    </p>
-    <a href="#jobs" class="button">Ажил хайх</a>
+    <div class="hero-content">
+      <span class="hero-kicker">16+ насны аюулгүй боломжууд</span>
+      <h1>Чадвараа ажил болго.</h1>
+      <p>
+        Сонирхсон салбараа сонгоод, уян хатан цагтай ажлын зарыг олж,
+        эхний ажлын туршлагаа эхлүүлээрэй.
+      </p>
+      <div class="hero-actions">
+        <a href="#jobs" class="button">Ажил хайх</a>
+        <a href="#post" id="heroPostJob" class="button secondary">Зар оруулах</a>
+      </div>
+    </div>
   </section>
 
   <main>
@@ -596,11 +1371,17 @@
       <h2>Ажлын зарууд</h2>
       <p>16+ насныханд тохирч болох хөнгөн ажлын жишээнүүдээс сонгоорой.</p>
 
+      <div class="stats" aria-label="Ажлын статистик">
+        <div class="stat"><strong id="jobCount">0</strong><span>Нийт зар</span></div>
+        <div class="stat"><strong id="favoriteCount">0</strong><span>Хадгалсан</span></div>
+        <div class="stat"><strong id="applicationCount">0</strong><span>Илгээсэн хүсэлт</span></div>
+      </div>
+
       <div class="filters">
         <input
           id="search"
           type="text"
-          placeholder="Ажлын нэрээр хайх..."
+          placeholder="Ажлын нэр, ур чадварээр хайх..."
         >
 
         <select id="category">
@@ -616,6 +1397,41 @@
           <option value="Амьтан, ургамал арчлах">Амьтан, ургамал арчлах</option>
           <option value="Бусад аюулгүй ажил">Бусад аюулгүй ажил</option>
         </select>
+      </div>
+
+      <div class="filter-actions">
+        <select id="locationFilter" aria-label="Байршлаар шүүх">
+          <option value="all">Бүх байршил</option>
+          <option value="Зайнаас">Зайнаас</option>
+          <option value="Улаанбаатар">Улаанбаатар</option>
+          <option value="Өдөрт">Өдөрт</option>
+        </select>
+        <select id="ageFilter" aria-label="Насаар шүүх">
+          <option value="all">Бүх нас</option>
+          <option value="16">16+ нас</option>
+          <option value="17">17+ нас</option>
+          <option value="18">18+ нас</option>
+        </select>
+        <select id="salaryFilter" aria-label="Цалингаар шүүх">
+          <option value="all">Бүх цалин</option>
+          <option value="discuss">Хэлэлцээрээр</option>
+          <option value="fixed">Тодорхой цалинтай</option>
+        </select>
+        <select id="sortJobs" aria-label="Эрэмбэлэх">
+          <option value="default">Шинээр нэмэгдсэн</option>
+          <option value="title">Нэрээр А-Я</option>
+          <option value="category">Төрлөөр</option>
+        </select>
+        <select id="savedFilter" aria-label="Хадгалсан ажлууд">
+          <option value="all">Бүх зар</option>
+          <option value="saved">Хадгалсан зар</option>
+          <option value="applied">Хүсэлт илгээсэн</option>
+        </select>
+        <button id="resetFilters" class="reset-button" type="button">Шүүлтүүр цэвэрлэх</button>
+      </div>
+
+      <div class="results-row">
+        <p id="resultCount">0 зар харагдаж байна</p>
       </div>
 
       <div class="jobs" id="jobList"></div>
@@ -640,7 +1456,48 @@
       </p>
     </section>
 
-    <dialog id="jobDialog" class="job-dialog">
+    <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
+      <div class="about-content">
+        <span class="about-kicker">Бидний тухай</span>
+        <h2 id="aboutTitle">Өсвөр насныханд аюулгүй эхний ажилд хүрэх платформ</h2>
+        <p>
+          Энэ сайт нь 16-аас дээш насныханд тохирсон хөнгөн, цагийн ажлын заруудыг
+          нэг дор цуглуулж, ур чадвараа хөгжүүлэх боломж олгодог.
+        </p>
+        <div class="about-grid">
+          <div><strong>Аюулгүй</strong><span>Хүнд, аюултай ээлжээс холдож ажил хайх.</span></div>
+          <div><strong>Уян хатан</strong><span>Суралцах хуваарьтайгаа зохицох цагаар ажиллах.</span></div>
+          <div><strong>Туршлага</strong><span>Эхний ажлын чадвараа практикаар хуримтлуулах.</span></div>
+        </div>
+        <p class="note">
+          Ажилд орохоос өмнө эцэг эх эсвэл асран хамгаалагчтай ярилцаж,
+          ажлын цаг, цалин, үүрэг болон насны шаардлагыг ажил олгогчтой баталгаажуулна уу.
+        </p>
+        <div class="about-actions">
+          <button id="closeAbout" class="button consent-close" type="button">Хаах</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle">
+    <span id="detailCategory" class="tag"></span>
+    <h2 id="detailTitle"></h2>
+    <p id="detailDescription"></p>
+    <div class="detail-grid">
+      <div><strong>Цалин</strong><p id="detailSalary"></p></div>
+      <div><strong>Ажлын цаг</strong><p id="detailTime"></p></div>
+      <div><strong>Байршил</strong><p id="detailLocation"></p></div>
+      <div><strong>Насны шаардлага</strong><p id="detailAge"></p></div>
+    </div>
+    <p class="note">Ажил эхлэхээс өмнө эцэг эх/асран хамгаалагчтайгаа тохиролцож, ажил олгогчтой нөхцөлийг баталгаажуулна уу.</p>
+    <div class="detail-actions">
+      <button id="detailFavorite" class="favorite-button" type="button" aria-label="Ажлыг хадгалах">☆</button>
+      <button id="detailApply" class="button" type="button">Хүсэлт илгээх</button>
+      <button id="closeDetail" class="button consent-close" type="button">Хаах</button>
+    </div>
+  </dialog>
+
+  <dialog id="jobDialog" class="job-dialog">
       <section id="post">
       <h2>Ажлын зар оруулах</h2>
       <p>
@@ -689,6 +1546,26 @@
             required placeholder="Ажлын тухай мэдээлэл..."></textarea>
         </label>
 
+        <label>
+          Байршил
+          <select id="jobLocation" required>
+            <option value="Улаанбаатар">Улаанбаатар</option>
+            <option value="Зайнаас">Зайнаас</option>
+            <option value="Өдөрт">Өдөрт / гэрээс биш</option>
+            <option value="Бусад">Бусад</option>
+          </select>
+        </label>
+
+        <label>
+          Насны шаардлага
+          <input id="jobAge" required placeholder="Жишээ: 16+ нас">
+        </label>
+
+        <label>
+          Холбоо барих утас эсвэл имэйл
+          <input id="jobContact" required placeholder="9911-2233 эсвэл name@example.com">
+        </label>
+
         <button class="button" type="submit">
           Зар нэмэх
         </button>
@@ -719,6 +1596,9 @@
         category: "Хичээл заах",
         salary: "15,000₮ / цаг",
         time: "Бямба, Ням гараг",
+        location: "Зайнаас",
+        age: "16+ нас",
+        contact: "demo@example.com",
         description:
           "Бага ангийн хүүхдэд англи хэлний анхан шатны хичээл заана."
       },
@@ -735,6 +1615,9 @@
         category: "Хичээл заах",
         salary: "Тохиролцоно",
         time: "Уян хатан, зайнаас эсвэл тохирсон газарт",
+        location: "Зайнаас",
+        age: "17+ нас",
+        contact: "demo@example.com",
         description:
           "SAT Math-ийн сэдэв, жишиг бодлогоор давтлага хийнэ. Бэлтгэлийг өөрийн мэдлэгийн түвшинд тохируулна."
       },
@@ -767,6 +1650,9 @@
         category: "Зураг, видео",
         salary: "50,000₮ / ажил",
         time: "Амралтын өдөр",
+        location: "Улаанбаатар",
+        age: "18+ нас",
+        contact: "photo@example.com",
         description:
           "Жижиг арга хэмжээний зураг авч, сонгосон зургуудыг засварлана."
       },
@@ -775,6 +1661,9 @@
         category: "Дизайн, контент",
         salary: "Тохиролцоно",
         time: "Уян хатан, зайнаас",
+        location: "Зайнаас",
+        age: "16+ нас",
+        contact: "design@example.com",
         description:
           "Жижиг бизнесийн сошиал хуудаст зориулж зурагт пост, энгийн баннер бэлтгэнэ."
       },
@@ -823,8 +1712,110 @@
         category: "Амьтан, ургамал арчлах",
         salary: "Тохиролцоно",
         time: "Уян хатан",
+        location: "Улаанбаатар",
+        age: "16+ нас",
+        contact: "plant@example.com",
         description:
           "Гэр, оффисын ургамлыг усалж, хөнгөн арчилгаа хийнэ."
+      },
+      {
+        title: "Номын сангийн эрэмбэлэх туслах",
+        category: "Бусад аюулгүй ажил",
+        salary: "15,000₮ / өдөр",
+        time: "Амралтын өдөрт 4-5 цаг",
+        location: "Улаанбаатар",
+        age: "16+ нас",
+        contact: "library@example.com",
+        description:
+          "Номуудыг ангилж, тавцанд эрэмбэлэх, буцаагдсан номыг бүртгэхэд тусална. Насанд хүрсэн мэргэжилтэн хянаж ажиллана."
+      },
+      {
+        title: "Хэрэглэгчид мэдээлэл өгөх туслах",
+        category: "Үйлчилгээний туслах",
+        salary: "18,000₮ / өдөр",
+        time: "Өдөрт 10:00-15:00",
+        location: "Улаанбаатар",
+        age: "17+ нас",
+        contact: "info@example.com",
+        description:
+          "Жижиг арга хэмжээ эсвэл төвд ирсэн хүмүүст мэдээлэл өгч, чиглүүлэхэд тусална. Халуун уур амьсгалтай ажил биш."
+      },
+      {
+        title: "Цахим сургалтанд өгөгдөл оруулах",
+        category: "Дизайн, контент",
+        salary: "Тохиролцоно",
+        time: "Уян хатан, зайнаас",
+        location: "Зайнаас",
+        age: "16+ нас",
+        contact: "data@example.com",
+        description:
+          "Тайлбар, ангилалд нийцүүлж богино мэдээллийг хүснэгтэд оруулна. Онлайн уян хатан орчинд ажиллана."
+      },
+      {
+        title: "Хэлний гарын авлагын орчуулга",
+        category: "Орчуулга, бичвэр",
+        salary: "Тохиролцоно",
+        time: "Зайнаас, 1 долоо хоног",
+        location: "Зайнаас",
+        age: "16+ нас",
+        contact: "translation@example.com",
+        description:
+          "Англи-монгол, монгол-англи хэлнээс богино гарын авлага орчуулж, үгсийг уншигдахуйц болгож засна."
+      },
+      {
+        title: "Хүүхдийн бүтээлжих хичээлийн туслах",
+        category: "Хичээл заах",
+        salary: "20,000₮ / өдөр",
+        time: "Амралтын өдөрт өдрийн цагаар",
+        location: "Улаанбаатар",
+        age: "16+ нас",
+        contact: "kids@example.com",
+        description:
+          "Бага ангийн хүүхдүүдийн зураг, гар урлал, энгийн ажилд насанд хүрсэн багшийн удирдлагаар тусална."
+      },
+      {
+        title: "Багийн тэмдэглэл хураах",
+        category: "Дизайн, контент",
+        salary: "Тохиролцоно",
+        time: "Уян хатан, зайнаас",
+        location: "Зайнаас",
+        age: "16+ нас",
+        contact: "notes@example.com",
+        description:
+          "Онлайн уулзалтыг сонсоод энгийн товч тэмдэглэл, чөлөөт бичвэрээр боловсруулж ирнэ."
+      },
+      {
+        title: "Номын жишиг тойм бичих",
+        category: "Орчуулга, бичвэр",
+        salary: "Тохиролцоно",
+        time: "Зайнаас, 3-5 өдөр",
+        location: "Зайнаас",
+        age: "16+ нас",
+        contact: "review@example.com",
+        description:
+          "Номын гол агуулгыг өөр үгээр богино, хуурамч саналгүйгээр товч тойм хэлбэрт оруулна."
+      },
+      {
+        title: "Үсэг, нэрийн шошго наах",
+        category: "Дэлгүүрийн туслах",
+        salary: "16,000₮ / өдөр",
+        time: "Өдрийн цагаар, нэг өдөр",
+        location: "Улаанбаатар",
+        age: "16+ нас",
+        contact: "retail@example.com",
+        description:
+          "Хөнгөн савлагааг шошго, үсгээр ангилж наах аюулгүй ажлыг насанд хүрсэн ажилтны удирдлага дор гүйцэтгэнэ."
+      },
+      {
+        title: "Арга хэмжээний орчин цэвэрлэх туслах",
+        category: "Арга хэмжээний туслах",
+        salary: "18,000₮ / өдөр",
+        time: "Тохирсон өдөрт өдрийн цагаар",
+        location: "Улаанбаатар",
+        age: "16+ нас",
+        contact: "cleanup@example.com",
+        description:
+          "Арга хэмжээний дараа хөнгөн хуудсаар цуглуулж, хогийг өгөгдсөн хайрцагт ангилж эмхлэхэд тусална. Насанд хүрсэн хүн удирдана."
       }
     ];
 
@@ -838,6 +1829,8 @@
     const jobList = document.getElementById("jobList");
     const search = document.getElementById("search");
     const category = document.getElementById("category");
+    const favorites = new Set(JSON.parse(localStorage.getItem("favoriteJobs") || "[]"));
+    const applications = new Set(JSON.parse(localStorage.getItem("jobApplications") || "[]"));
     const walletDialog = document.getElementById("walletDialog");
     const demoWalletTransactions = [
       { title: "Англи хэлний давтлага", detail: "Жишээ орлого", amount: 15000 },
@@ -887,25 +1880,62 @@
       walletDialog.close();
     });
 
-    function renderJobs() {
-      const word = search.value.toLowerCase();
-      const type = category.value;
+    function jobKey(job) {
+      return `${job.title}|${job.category}`;
+    }
 
-      const filtered = jobs.filter(job => {
+    function updateStats() {
+      document.getElementById("jobCount").textContent = jobs.length;
+      document.getElementById("favoriteCount").textContent = favorites.size;
+      document.getElementById("applicationCount").textContent = applications.size;
+    }
+
+    function renderJobs() {
+      const word = search.value.toLowerCase().trim();
+      const type = category.value;
+      const location = document.getElementById("locationFilter").value;
+      const age = document.getElementById("ageFilter").value;
+      const salaryType = document.getElementById("salaryFilter").value;
+      const savedFilter = document.getElementById("savedFilter").value;
+
+      let filtered = jobs.filter(job => {
         const searchableText =
           `${job.title} ${job.category} ${job.description}`.toLowerCase();
+        const jobLocation = job.location || "Улаанбаатар";
+        const jobAge = Number.parseInt(job.age || "16", 10);
+        const key = jobKey(job);
         const matchesWord = searchableText.includes(word);
-
-        const matchesType =
-          type === "all" || job.category === type;
-
-        return matchesWord && matchesType;
+        const matchesType = type === "all" || job.category === type;
+        const matchesLocation = location === "all" || jobLocation.includes(location);
+        const matchesAge = age === "all" || jobAge <= Number(age);
+        const matchesSalary =
+          salaryType === "all" ||
+          (salaryType === "discuss" && /Тохиролцоно/.test(job.salary)) ||
+          (salaryType === "fixed" && !/Тохиролцоно/.test(job.salary));
+        const matchesSaved =
+          savedFilter === "all" ||
+          (savedFilter === "saved" && favorites.has(key)) ||
+          (savedFilter === "applied" && applications.has(key));
+        return matchesWord && matchesType && matchesLocation && matchesAge && matchesSalary && matchesSaved;
       });
 
-      jobList.innerHTML = "";
+      const sortJobs = document.getElementById("sortJobs").value;
+      if (sortJobs === "title") {
+        filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title, "mn"));
+      } else if (sortJobs === "category") {
+        filtered = [...filtered].sort((a, b) => a.category.localeCompare(b.category, "mn"));
+      }
+
+      jobList.replaceChildren();
+      updateStats();
+      document.getElementById("resultCount").textContent =
+        `${filtered.length} зар харагдаж байна`;
 
       if (filtered.length === 0) {
-        jobList.innerHTML = "<p>Зар олдсонгүй.</p>";
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "Таны сонголтод тохирох зар олдсонгүй. Шүүлтүүрээ өөрчлөөрэй.";
+        jobList.appendChild(empty);
         return;
       }
 
@@ -920,41 +1950,133 @@
         const title = document.createElement("h3");
         title.textContent = job.title;
 
+        const meta = document.createElement("div");
+        meta.className = "job-meta";
         const salary = document.createElement("p");
         salary.textContent = "Цалин: " + job.salary;
-
         const time = document.createElement("p");
         time.textContent = "Цаг: " + job.time;
+        const locationText = document.createElement("p");
+        locationText.textContent = "Байршил: " + (job.location || "Улаанбаатар");
+        meta.append(salary, time, locationText);
 
         const description = document.createElement("p");
         description.textContent = job.description;
 
-        const button = document.createElement("button");
-        button.className = "button";
-        button.textContent = "Дэлгэрэнгүй";
+        const actions = document.createElement("div");
+        actions.className = "job-actions";
 
-        button.onclick = () => {
-          alert(
-            job.title + "\n\n" +
-            job.description + "\n\n" +
-            "Цалин: " + job.salary + "\n" +
-            "Цаг: " + job.time
-          );
-        };
+        const detailButton = document.createElement("button");
+        detailButton.className = "button";
+        detailButton.textContent = "Дэлгэрэнгүй";
+        detailButton.onclick = () => openJobDetail(job);
 
-        card.append(
-          tag, title, salary, time,
-          description, button
-        );
+        const favoriteButton = document.createElement("button");
+        favoriteButton.type = "button";
+        favoriteButton.className = "favorite-button";
+        const key = jobKey(job);
+        favoriteButton.textContent = favorites.has(key) ? "★" : "☆";
+        favoriteButton.classList.toggle("active", favorites.has(key));
+        favoriteButton.setAttribute("aria-label", favorites.has(key) ? "Хадгалснаас хасах" : "Ажлыг хадгалах");
+        favoriteButton.onclick = () => toggleFavorite(job);
 
+        actions.append(detailButton, favoriteButton);
+        card.append(tag, title, meta, description, actions);
         jobList.appendChild(card);
       });
     }
 
     search.addEventListener("input", renderJobs);
     category.addEventListener("change", renderJobs);
+    document.getElementById("locationFilter").addEventListener("change", renderJobs);
+    document.getElementById("ageFilter").addEventListener("change", renderJobs);
+    document.getElementById("salaryFilter").addEventListener("change", renderJobs);
+    document.getElementById("sortJobs").addEventListener("change", renderJobs);
+    document.getElementById("savedFilter").addEventListener("change", renderJobs);
+    document.getElementById("resetFilters").addEventListener("click", () => {
+      search.value = "";
+      category.value = "all";
+      document.getElementById("locationFilter").value = "all";
+      document.getElementById("ageFilter").value = "all";
+      document.getElementById("salaryFilter").value = "all";
+      document.getElementById("sortJobs").value = "default";
+      document.getElementById("savedFilter").value = "all";
+      renderJobs();
+      showToast("Шүүлтүүр цэвэрлэгдлээ.");
+    });
+
+    document.getElementById("heroPostJob").addEventListener("click", event => {
+      event.preventDefault();
+      document.getElementById("openJobForm").click();
+    });
 
     const jobDialog = document.getElementById("jobDialog");
+    const detailDialog = document.getElementById("detailDialog");
+    let selectedJob = null;
+
+    function toggleFavorite(job) {
+      const key = jobKey(job);
+      if (favorites.has(key)) {
+        favorites.delete(key);
+      } else {
+        favorites.add(key);
+      }
+      localStorage.setItem("favoriteJobs", JSON.stringify([...favorites]));
+      if (selectedJob && detailDialog.open) {
+        updateDetailFavorite();
+      }
+      renderJobs();
+    }
+
+    function updateDetailFavorite() {
+      if (!selectedJob) return;
+      const button = document.getElementById("detailFavorite");
+      const saved = favorites.has(jobKey(selectedJob));
+      button.textContent = saved ? "★" : "☆";
+      button.classList.toggle("active", saved);
+      button.setAttribute("aria-label", saved ? "Хадгалснаас хасах" : "Ажлыг хадгалах");
+    }
+
+    function openJobDetail(job) {
+      selectedJob = job;
+      document.getElementById("detailCategory").textContent = job.category;
+      document.getElementById("detailTitle").textContent = job.title;
+      document.getElementById("detailDescription").textContent = job.description;
+      document.getElementById("detailSalary").textContent = job.salary;
+      document.getElementById("detailTime").textContent = job.time;
+      document.getElementById("detailLocation").textContent = job.location || "Улаанбаатар";
+      document.getElementById("detailAge").textContent = job.age || "16+ нас";
+
+      const applyButton = document.getElementById("detailApply");
+      const alreadyApplied = applications.has(jobKey(job));
+      applyButton.textContent = alreadyApplied ? "Хүсэлт илгээсэн" : "Хүсэлт илгээх";
+      applyButton.disabled = alreadyApplied;
+      updateDetailFavorite();
+      detailDialog.showModal();
+    }
+
+    document.getElementById("closeDetail").addEventListener("click", () => detailDialog.close());
+    document.getElementById("detailFavorite").addEventListener("click", () => {
+      if (selectedJob) toggleFavorite(selectedJob);
+    });
+    document.getElementById("detailApply").addEventListener("click", () => {
+      if (!selectedJob) return;
+      if (!getCurrentUser()) {
+        detailDialog.close();
+        showLogin();
+        authDialog.showModal();
+        showToast("Хүсэлт илгээхийн өмнө нэвтрэнэ үү.");
+        return;
+      }
+
+      applications.add(jobKey(selectedJob));
+      localStorage.setItem("jobApplications", JSON.stringify([...applications]));
+      document.getElementById("detailApply").textContent = "Хүсэлт илгээсэн";
+      document.getElementById("detailApply").disabled = true;
+      renderJobs();
+      showToast("Хүсэлт амжилттай илгээгдлээ.");
+    });
+
     const consentDialog = document.getElementById("consentDialog");
     const consentForm = document.getElementById("consentForm");
     const authDialog = document.getElementById("authDialog");
@@ -963,6 +2085,15 @@
     const loginError = document.getElementById("loginError");
     const registerError = document.getElementById("registerError");
     let returnToJobDialogAfterConsent = false;
+    let toastTimer;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
 
     async function hashPassword(password) {
       const bytes = new TextEncoder().encode(password);
@@ -1012,12 +2143,23 @@
       registerError.textContent = "";
     }
 
+    const aboutDialog = document.getElementById("aboutDialog");
+
+    document.getElementById("openAbout").addEventListener("click", event => {
+      event.preventDefault();
+      aboutDialog.showModal();
+    });
+
+    document.getElementById("closeAbout").addEventListener("click", () => {
+      aboutDialog.close();
+    });
+
     document.getElementById("openAuth").addEventListener("click", event => {
       event.preventDefault();
       if (getCurrentUser()) {
         localStorage.removeItem("currentUser");
         updateAccountUi();
-        alert("Та системээс гарлаа.");
+        showToast("Та системээс гарлаа.");
         return;
       }
       showLogin();
@@ -1055,7 +2197,7 @@
       registerForm.reset();
       authDialog.close();
       updateAccountUi();
-      alert("Бүртгэл амжилттай үүслээ!");
+      showToast("Бүртгэл амжилттай үүслээ!");
     });
 
     loginForm.addEventListener("submit", async event => {
@@ -1077,7 +2219,7 @@
       loginForm.reset();
       authDialog.close();
       updateAccountUi();
-      alert("Амжилттай нэвтэрлээ!");
+      showToast("Амжилттай нэвтэрлээ!");
     });
 
     document.getElementById("openJobForm").addEventListener("click", event => {
@@ -1085,7 +2227,7 @@
       if (!getCurrentUser()) {
         showLogin();
         authDialog.showModal();
-        alert("Ажлын зар оруулахын өмнө нэвтрэнэ үү.");
+        showToast("Ажлын зар оруулахын өмнө нэвтрэнэ үү.");
         return;
       }
       jobDialog.showModal();
@@ -1118,7 +2260,7 @@
 
       localStorage.setItem("guardianConsent", JSON.stringify(consent));
       consentDialog.close();
-      alert("Эцэг эхийн зөвшөөрөл хадгалагдлаа!");
+      showToast("Эцэг эхийн зөвшөөрөл хадгалагдлаа!");
       if (returnToJobDialogAfterConsent) {
         returnToJobDialogAfterConsent = false;
         jobDialog.showModal();
@@ -1147,7 +2289,7 @@
           returnToJobDialogAfterConsent = true;
           jobDialog.close();
           consentDialog.showModal();
-          alert("Ажлын зарыг нийтлэхийн өмнө эцэг эхийн зөвшөөрөл өгнө үү.");
+          showToast("Ажлын зарыг нийтлэхийн өмнө эцэг эхийн зөвшөөрөл өгнө үү.");
           return;
         }
 
@@ -1157,6 +2299,9 @@
           salary: document.getElementById("jobSalary").value,
           time: document.getElementById("jobTime").value,
           description: document.getElementById("jobDescription").value,
+          location: document.getElementById("jobLocation").value,
+          age: document.getElementById("jobAge").value,
+          contact: document.getElementById("jobContact").value,
           guardianConsent: guardianApproved,
           guardianName,
           guardianPhone
@@ -1175,8 +2320,28 @@
         this.reset();
         jobDialog.close();
 
-        alert("Зар амжилттай нэмэгдлээ!");
+        showToast("Зар амжилттай нэмэгдлээ!");
       });
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme(theme) {
+      const dark = theme === "dark";
+      document.body.classList.toggle("dark-mode", dark);
+      document.body.style.backgroundColor = dark ? "#0c0c0c" : "#f4f4f4";
+      document.body.style.color = dark ? "#f5f5f5" : "#111111";
+      themeToggle.textContent = dark ? "☀" : "☾";
+      themeToggle.setAttribute("aria-label", dark ? "Цагаан горим руу солих" : "Хар горим руу солих");
+    }
+
+    const savedTheme = localStorage.getItem("theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
+      localStorage.setItem("theme", nextTheme);
+      applyTheme(nextTheme);
+    });
 
     updateAccountUi();
     renderJobs();
