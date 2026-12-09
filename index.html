@@ -1375,13 +1375,8 @@
     </div>
   </dialog>
 
-  <dialog id="authDialog" class="auth-dialog" aria-labelledby="authTitle">
-    <h2 id="authTitle">Бүртгэл болон нэвтрэлт</h2>
-    <div class="auth-tabs">
-      <button id="showLogin" class="active" type="button">Нэвтрэх</button>
-      <button id="showRegister" type="button">Бүртгүүлэх</button>
-    </div>
-
+  <dialog id="loginDialog" class="auth-dialog" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Нэвтрэх</h2>
     <form id="loginForm" class="auth-form" novalidate>
       <label>
         Утасны дугаар эсвэл имэйл
@@ -1394,12 +1389,15 @@
       </label>
       <p id="loginError" class="auth-error"></p>
       <div class="auth-actions">
-        <button id="closeAuth" class="button consent-close" type="button">Хаах</button>
+        <button id="closeLogin" class="button consent-close" type="button">Хаах</button>
         <button class="button" type="submit">Нэвтрэх</button>
       </div>
     </form>
+  </dialog>
 
-    <form id="registerForm" class="auth-form" novalidate hidden>
+  <dialog id="registerDialog" class="auth-dialog" aria-labelledby="registerTitle">
+    <h2 id="registerTitle">Бүртгүүлэх</h2>
+    <form id="registerForm" class="auth-form" novalidate>
       <label>
         Нэр
         <input id="registerName" autocomplete="name" required minlength="2">
@@ -1419,7 +1417,7 @@
       </label>
       <p id="registerError" class="auth-error"></p>
       <div class="auth-actions">
-        <button id="closeRegisterAuth" class="button consent-close" type="button">Хаах</button>
+        <button id="closeRegister" class="button consent-close" type="button">Хаах</button>
         <button class="button" type="submit">Бүртгүүлэх</button>
       </div>
     </form>
@@ -1454,7 +1452,9 @@
       <a href="#wallet" id="openWallet">Wallet</a>
       <span id="accountName"></span>
       <button id="openProfile" type="button" aria-label="Миний профайл">М</button>
-      <a href="#" id="openAuth">Нэвтрэх</a>
+      <a href="#" id="openLogin">Нэвтрэх</a>
+      <a href="#" id="openRegister">Бүртгүүлэх</a>
+      <a href="#" id="openAuth" hidden>Гарах</a>
       <button id="themeToggle" type="button" aria-label="Гэрэлт горим солих">☾</button>
     </nav>
   </header>
@@ -2194,7 +2194,6 @@
       if (!getCurrentUser()) {
         detailDialog.close();
         showLogin();
-        authDialog.showModal();
         showToast("Хүсэлт илгээхийн өмнө нэвтрэнэ үү.");
         return;
       }
@@ -2209,7 +2208,8 @@
 
     const consentDialog = document.getElementById("consentDialog");
     const consentForm = document.getElementById("consentForm");
-    const authDialog = document.getElementById("authDialog");
+    const loginDialog = document.getElementById("loginDialog");
+    const registerDialog = document.getElementById("registerDialog");
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
     const loginError = document.getElementById("loginError");
@@ -2245,36 +2245,35 @@
       const user = getCurrentUser();
       const accountName = document.getElementById("accountName");
       const openAuth = document.getElementById("openAuth");
+      const openLogin = document.getElementById("openLogin");
+      const openRegister = document.getElementById("openRegister");
       const openProfile = document.getElementById("openProfile");
 
       if (user) {
         accountName.textContent = user.name;
+        openAuth.hidden = false;
         openAuth.textContent = "Гарах";
+        openLogin.hidden = true;
+        openRegister.hidden = true;
         openProfile.textContent = user.name.trim().charAt(0).toUpperCase() || "М";
         openProfile.classList.add("visible");
       } else {
         accountName.textContent = "";
-        openAuth.textContent = "Нэвтрэх / Бүртгүүлэх";
+        openAuth.hidden = true;
+        openLogin.hidden = false;
+        openRegister.hidden = false;
         openProfile.classList.remove("visible");
       }
     }
 
     function showLogin() {
-      loginForm.hidden = false;
-      registerForm.hidden = true;
-      document.getElementById("showLogin").classList.add("active");
-      document.getElementById("showRegister").classList.remove("active");
       loginError.textContent = "";
-      registerError.textContent = "";
+      loginDialog.showModal();
     }
 
     function showRegister() {
-      loginForm.hidden = true;
-      registerForm.hidden = false;
-      document.getElementById("showLogin").classList.remove("active");
-      document.getElementById("showRegister").classList.add("active");
-      loginError.textContent = "";
       registerError.textContent = "";
+      registerDialog.showModal();
     }
 
     const aboutDialog = document.getElementById("aboutDialog");
@@ -2292,7 +2291,6 @@
       const user = getCurrentUser();
       if (!user) {
         showLogin();
-        authDialog.showModal();
         return;
       }
 
@@ -2340,6 +2338,16 @@
       document.getElementById("profileDialog").close();
     });
 
+    document.getElementById("openLogin").addEventListener("click", event => {
+      event.preventDefault();
+      showLogin();
+    });
+
+    document.getElementById("openRegister").addEventListener("click", event => {
+      event.preventDefault();
+      showRegister();
+    });
+
     document.getElementById("openAuth").addEventListener("click", event => {
       event.preventDefault();
       if (getCurrentUser()) {
@@ -2349,14 +2357,10 @@
         return;
       }
       showLogin();
-      authDialog.showModal();
     });
 
-    document.getElementById("showLogin").addEventListener("click", showLogin);
-    document.getElementById("showRegister").addEventListener("click", showRegister);
-
-    document.getElementById("closeAuth").addEventListener("click", () => authDialog.close());
-    document.getElementById("closeRegisterAuth").addEventListener("click", () => authDialog.close());
+    document.getElementById("closeLogin").addEventListener("click", () => loginDialog.close());
+    document.getElementById("closeRegister").addEventListener("click", () => registerDialog.close());
 
     registerForm.addEventListener("submit", async event => {
       event.preventDefault();
@@ -2406,7 +2410,7 @@
       localStorage.setItem("platformUsers", JSON.stringify(users));
       localStorage.setItem("currentUser", JSON.stringify({ name: user.name, email: user.email }));
       registerForm.reset();
-      authDialog.close();
+      registerDialog.close();
       updateAccountUi();
       showToast("Бүртгэл амжилттай үүслээ!");
       openProfileDashboard();
@@ -2429,7 +2433,7 @@
 
       localStorage.setItem("currentUser", JSON.stringify({ name: user.name, email: user.email }));
       loginForm.reset();
-      authDialog.close();
+      loginDialog.close();
       updateAccountUi();
       showToast("Амжилттай нэвтэрлээ!");
     });
@@ -2438,7 +2442,6 @@
       event.preventDefault();
       if (!getCurrentUser()) {
         showLogin();
-        authDialog.showModal();
         showToast("Ажлын зар оруулахын өмнө нэвтрэнэ үү.");
         return;
       }
