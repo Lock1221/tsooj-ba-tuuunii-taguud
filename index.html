@@ -2234,7 +2234,22 @@
     }
 
     function getUsers() {
-      return JSON.parse(localStorage.getItem("platformUsers") || "[]");
+      try {
+        const users = JSON.parse(localStorage.getItem("platformUsers") || "[]");
+        return Array.isArray(users) ? users : [];
+      } catch (error) {
+        localStorage.removeItem("platformUsers");
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem("platformUsers", JSON.stringify(users));
+    }
+
+    function normalizeIdentifier(value) {
+      const trimmed = value.trim().toLowerCase();
+      return trimmed.includes("@") ? trimmed : trimmed.replace(/[^0-9]/g, "");
     }
 
     function getCurrentUser() {
@@ -2366,7 +2381,7 @@
       event.preventDefault();
 
       const name = document.getElementById("registerName").value.trim();
-      const identifier = document.getElementById("registerEmail").value.trim().toLowerCase();
+      const identifier = normalizeIdentifier(document.getElementById("registerEmail").value);
       const password = document.getElementById("registerPassword").value;
       const passwordConfirm = document.getElementById("registerPasswordConfirm").value;
       const users = getUsers();
@@ -2401,14 +2416,17 @@
       }
 
       const user = {
+        id: globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`,
         name,
         email: identifier,
-        passwordHash: await hashPassword(password)
+        passwordHash: await hashPassword(password),
+        createdAt: new Date().toISOString(),
+        lastLoginAt: new Date().toISOString()
       };
 
       users.push(user);
-      localStorage.setItem("platformUsers", JSON.stringify(users));
-      localStorage.setItem("currentUser", JSON.stringify({ name: user.name, email: user.email }));
+      saveUsers(users);
+      localStorage.setItem("currentUser", JSON.stringify({ id: user.id, name: user.name, email: user.email }));
       registerForm.reset();
       registerDialog.close();
       updateAccountUi();
@@ -2419,11 +2437,18 @@
     loginForm.addEventListener("submit", async event => {
       event.preventDefault();
 
-      const identifier = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const identifier = normalizeIdentifier(document.getElementById("loginEmail").value);
       const password = document.getElementById("loginPassword").value;
+
+      if (!identifier || !password) {
+        loginError.textContent = "Дугаар/имэйл болон нууц үгээ оруулна уу.";
+        return;
+      }
+
       const passwordHash = await hashPassword(password);
-      const user = getUsers().find(item =>
-        item.email === identifier && item.passwordHash === passwordHash
+      const users = getUsers();
+      const user = users.find(item =>
+        normalizeIdentifier(item.email) === identifier && item.passwordHash === passwordHash
       );
 
       if (!user) {
@@ -2431,7 +2456,9 @@
         return;
       }
 
-      localStorage.setItem("currentUser", JSON.stringify({ name: user.name, email: user.email }));
+      user.lastLoginAt = new Date().toISOString();
+      saveUsers(users);
+      localStorage.setItem("currentUser", JSON.stringify({ id: user.id || null, name: user.name, email: user.email }));
       loginForm.reset();
       loginDialog.close();
       updateAccountUi();
