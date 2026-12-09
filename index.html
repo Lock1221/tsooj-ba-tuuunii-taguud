@@ -1137,6 +1137,90 @@
       margin-top: 20px;
     }
 
+    .profile-dialog {
+      width: min(620px, calc(100% - 32px));
+      max-height: calc(100% - 32px);
+      overflow-y: auto;
+      margin: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .profile-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.62);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .profile-avatar {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--inverse);
+      color: var(--inverse-text);
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .profile-email {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .profile-stats div {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-soft);
+      text-align: center;
+    }
+
+    .profile-stats strong {
+      display: block;
+      font-size: 22px;
+    }
+
+    .profile-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    #openProfile {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(127, 127, 127, 0.55);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--inverse-text);
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #openProfile.visible {
+      display: grid;
+      place-items: center;
+    }
+
     @media (max-width: 760px) {
       .about-content {
         padding: 24px 20px;
@@ -1337,6 +1421,26 @@
     </form>
   </dialog>
 
+  <dialog id="profileDialog" class="profile-dialog" aria-labelledby="profileTitle">
+    <div class="profile-header">
+      <div id="profileAvatar" class="profile-avatar">М</div>
+      <div>
+        <h2 id="profileTitle">Миний профайл</h2>
+        <p id="profileEmail" class="profile-email"></p>
+      </div>
+    </div>
+    <div class="profile-stats">
+      <div><strong id="profileFavoriteCount">0</strong><span>Хадгалсан</span></div>
+      <div><strong id="profileApplicationCount">0</strong><span>Хүсэлт</span></div>
+      <div><strong id="profilePostedCount">0</strong><span>Өөрийн зар</span></div>
+    </div>
+    <h3>Сүүлийн үйлдлүүд</h3>
+    <ul id="profileActivity" class="wallet-transactions"></ul>
+    <div class="profile-actions">
+      <button id="closeProfile" class="button consent-close" type="button">Хаах</button>
+    </div>
+  </dialog>
+
   <header>
     <h2>Өсвөр насны<br>ажлын платформ</h2>
     <nav>
@@ -1345,6 +1449,7 @@
       <a href="#post" id="openJobForm">Зар оруулах</a>
       <a href="#wallet" id="openWallet">Wallet</a>
       <span id="accountName"></span>
+      <button id="openProfile" type="button" aria-label="Миний профайл">М</button>
       <a href="#" id="openAuth">Нэвтрэх</a>
       <button id="themeToggle" type="button" aria-label="Гэрэлт горим солих">☾</button>
     </nav>
@@ -1488,10 +1593,12 @@
       <div><strong>Ажлын цаг</strong><p id="detailTime"></p></div>
       <div><strong>Байршил</strong><p id="detailLocation"></p></div>
       <div><strong>Насны шаардлага</strong><p id="detailAge"></p></div>
+      <div><strong>Холбоо барих</strong><p id="detailContact"></p></div>
     </div>
     <p class="note">Ажил эхлэхээс өмнө эцэг эх/асран хамгаалагчтайгаа тохиролцож, ажил олгогчтой нөхцөлийг баталгаажуулна уу.</p>
     <div class="detail-actions">
       <button id="detailFavorite" class="favorite-button" type="button" aria-label="Ажлыг хадгалах">☆</button>
+      <button id="detailShare" class="favorite-button" type="button" aria-label="Ажлыг хуваалцах">↗</button>
       <button id="detailApply" class="button" type="button">Хүсэлт илгээх</button>
       <button id="closeDetail" class="button consent-close" type="button">Хаах</button>
     </div>
@@ -2046,6 +2153,7 @@
       document.getElementById("detailTime").textContent = job.time;
       document.getElementById("detailLocation").textContent = job.location || "Улаанбаатар";
       document.getElementById("detailAge").textContent = job.age || "16+ нас";
+      document.getElementById("detailContact").textContent = job.contact || "Ажил олгогчоос дэлгэрэнгүй асууна";
 
       const applyButton = document.getElementById("detailApply");
       const alreadyApplied = applications.has(jobKey(job));
@@ -2058,6 +2166,24 @@
     document.getElementById("closeDetail").addEventListener("click", () => detailDialog.close());
     document.getElementById("detailFavorite").addEventListener("click", () => {
       if (selectedJob) toggleFavorite(selectedJob);
+    });
+    document.getElementById("detailShare").addEventListener("click", async () => {
+      if (!selectedJob) return;
+      const shareData = {
+        title: selectedJob.title,
+        text: `${selectedJob.title} - ${selectedJob.salary} - ${selectedJob.location || "Улаанбаатар"}`,
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast("Зарын линк хуулагдлаа.");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") showToast("Хуваалцах боломжгүй байна.");
+      }
     });
     document.getElementById("detailApply").addEventListener("click", () => {
       if (!selectedJob) return;
@@ -2115,13 +2241,17 @@
       const user = getCurrentUser();
       const accountName = document.getElementById("accountName");
       const openAuth = document.getElementById("openAuth");
+      const openProfile = document.getElementById("openProfile");
 
       if (user) {
         accountName.textContent = user.name;
         openAuth.textContent = "Гарах";
+        openProfile.textContent = user.name.trim().charAt(0).toUpperCase() || "М";
+        openProfile.classList.add("visible");
       } else {
         accountName.textContent = "";
         openAuth.textContent = "Нэвтрэх / Бүртгүүлэх";
+        openProfile.classList.remove("visible");
       }
     }
 
@@ -2152,6 +2282,58 @@
 
     document.getElementById("closeAbout").addEventListener("click", () => {
       aboutDialog.close();
+    });
+
+    function openProfileDashboard() {
+      const user = getCurrentUser();
+      if (!user) {
+        showLogin();
+        authDialog.showModal();
+        return;
+      }
+
+      const myJobs = JSON.parse(localStorage.getItem("myJobs") || "[]");
+      document.getElementById("profileAvatar").textContent =
+        user.name.trim().charAt(0).toUpperCase() || "М";
+      document.getElementById("profileTitle").textContent = user.name;
+      document.getElementById("profileEmail").textContent = user.email;
+      document.getElementById("profileFavoriteCount").textContent = favorites.size;
+      document.getElementById("profileApplicationCount").textContent = applications.size;
+      document.getElementById("profilePostedCount").textContent = myJobs.length;
+
+      const activity = document.getElementById("profileActivity");
+      activity.replaceChildren();
+      const entries = [];
+      favorites.forEach(key => entries.push({ title: "Хадгалсан зар", detail: key.replace("|", " - ") }));
+      applications.forEach(key => entries.push({ title: "Илгээсэн хүсэлт", detail: key.replace("|", " - ") }));
+      myJobs.forEach(job => entries.push({ title: "Өөрийн зар", detail: job.title }));
+
+      if (entries.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "wallet-transaction";
+        empty.textContent = "Одоохонд үйлдэл хийгээгүй байна.";
+        activity.appendChild(empty);
+      } else {
+        entries.slice(-6).reverse().forEach(entry => {
+          const item = document.createElement("li");
+          item.className = "wallet-transaction";
+          const details = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = entry.title;
+          const detail = document.createElement("p");
+          detail.textContent = entry.detail;
+          details.append(title, detail);
+          item.appendChild(details);
+          activity.appendChild(item);
+        });
+      }
+
+      document.getElementById("profileDialog").showModal();
+    }
+
+    document.getElementById("openProfile").addEventListener("click", openProfileDashboard);
+    document.getElementById("closeProfile").addEventListener("click", () => {
+      document.getElementById("profileDialog").close();
     });
 
     document.getElementById("openAuth").addEventListener("click", event => {
