@@ -1382,7 +1382,7 @@
       <button id="showRegister" type="button">Бүртгүүлэх</button>
     </div>
 
-    <form id="loginForm" class="auth-form">
+    <form id="loginForm" class="auth-form" novalidate>
       <label>
         Утасны дугаар эсвэл имэйл
         <input id="loginEmail" type="text" autocomplete="username"
@@ -1399,7 +1399,7 @@
       </div>
     </form>
 
-    <form id="registerForm" class="auth-form" hidden>
+    <form id="registerForm" class="auth-form" novalidate hidden>
       <label>
         Нэр
         <input id="registerName" autocomplete="name" required minlength="2">
@@ -1412,6 +1412,10 @@
       <label>
         Нууц үг
         <input id="registerPassword" type="password" autocomplete="new-password" minlength="6" required>
+      </label>
+      <label>
+        Нууц үг давтах
+        <input id="registerPasswordConfirm" type="password" autocomplete="new-password" minlength="6" required>
       </label>
       <p id="registerError" class="auth-error"></p>
       <div class="auth-actions">
@@ -2360,7 +2364,32 @@
       const name = document.getElementById("registerName").value.trim();
       const identifier = document.getElementById("registerEmail").value.trim().toLowerCase();
       const password = document.getElementById("registerPassword").value;
+      const passwordConfirm = document.getElementById("registerPasswordConfirm").value;
       const users = getUsers();
+
+      if (name.length < 2) {
+        registerError.textContent = "Нэрээ дор хаяж 2 тэмдэгтээр оруулна уу.";
+        return;
+      }
+
+      if (password.length < 6) {
+        registerError.textContent = "Нууц үг дор хаяж 6 тэмдэгт байх ёстой.";
+        return;
+      }
+
+      const validPhone = /^[0-9]{8}$/.test(identifier.replace(/[^0-9]/g, ""));
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+      const validIdentifier = identifier.includes("@") ? validEmail : validPhone;
+
+      if (!validIdentifier) {
+        registerError.textContent = "Зөв утасны дугаар буюу имэйл оруулна уу.";
+        return;
+      }
+
+      if (password !== passwordConfirm) {
+        registerError.textContent = "Нууц үг таарахгүй байна.";
+        return;
+      }
 
       if (users.some(user => user.email === identifier)) {
         registerError.textContent = "Ийм дугаар эсвэл имэйлээр бүртгэлтэй байна.";
@@ -2380,6 +2409,7 @@
       authDialog.close();
       updateAccountUi();
       showToast("Бүртгэл амжилттай үүслээ!");
+      openProfileDashboard();
     });
 
     loginForm.addEventListener("submit", async event => {
